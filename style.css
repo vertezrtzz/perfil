@@ -1,0 +1,67 @@
+/* ESTILOS */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* Color de fondo */
+    background-color: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* Diseño horizontal: Perfil a la izquierda, info a la derecha */
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    background: #252525;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff4081;
+}
+
+.info h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.info p {
+    margin: 5px 0 0;
+    color: #ccc;
+}
+
+/* Cuadrícula de botones */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+    gap: 15px;
+}
+
+.link-box {
+    background-color: #333;
+    padding: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.link-box:hover {
+    background-color: #ff4081; /* Color al pasar el mouse */
+}
