@@ -1,12 +1,16 @@
 /* ESTILOS */
 body {
     font-family: 'Segoe UI', sans-serif;
-    /* Color de fondo */
-    background-color: #1a1a1a;
+    /* Fondo de la página (fondo.png) */
+    background-image: url('fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: white;
     display: flex;
     justify-content: center;
     padding-top: 50px;
+    min-height: 100vh;
 }
 
 .container {

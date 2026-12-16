@@ -13,32 +13,44 @@
         <!-- CABECERA: Perfil (izq) y Textos (der) -->
         <div class="header-profile">
             <!-- Coloca tu foto en la carpeta igss -->
-            <img src="foto.jpg" alt="Foto de Perfil" class="profile-pic">
+            <img src="pfp.png" alt="Foto de Perfil" class="profile-pic">
             <div class="info">
-                <h1>Tu Usuario</h1>
-                <p>Tu descripción profesional o personal aquí.</p>
+                <h1>jose_hzra</h1>
+                <p>¡Bienvenido a mi perfil! <br> Sígueme en mis redes sociales y explóralas.</p>
             </div>
         </div>
 
         <!-- CUADRÍCULA DE ENLACES -->
         <div class="links-grid">
-            <a href="AQUÍ_TU_ENLACE_DE_INSTAGRAM" target="_blank" class="link-box" aria-label="Instagram">
+            <a href="https://Instagram.com/jose_hzra" target="_blank" class="link-box" aria-label="Instagram">
                 <img src="icons/instagram.png" alt="Instagram">
             </a>
-            <a href="AQUÍ_TU_ENLACE_DE_TIKTOK" target="_blank" class="link-box" aria-label="TikTok">
+            <a href="https://tiktok.com/@jackal_casull2" target="_blank" class="link-box" aria-label="TikTok">
                 <img src="icons/tiktok.png" alt="TikTok">
             </a>
-            <a href="AQUÍ_TU_ENLACE_DE_DISCORD" target="_blank" class="link-box" aria-label="Discord">
+            <a href="javascript:void(0);" onclick="copyDiscord(event)" class="link-box" aria-label="Discord" title="Haz clic para copiar: háblame a sjose.hzra :)">
                 <img src="icons/discord.png" alt="Discord">
             </a>
-            <a href="AQUÍ_TU_ENLACE_DE_SPOTIFY" target="_blank" class="link-box" aria-label="Spotify">
+            <a href="https://open.spotify.com/user/31ewewgrns2cnennyabalkncyvvy" target="_blank" class="link-box" aria-label="Spotify">
                 <img src="icons/spotify.png" alt="Spotify">
             </a>
-            <a href="AQUÍ_TU_ENLACE_DE_YOUTUBE_MUSIC" target="_blank" class="link-box" aria-label="YouTube Music">
+            <a href="https://music.youtube.com/@ilyvertexx" target="_blank" class="link-box" aria-label="YouTube Music">
                 <img src="icons/youtubemusic.png" alt="YouTube Music">
             </a>
         </div>
     </div>
+
+    <!-- Script para copiar texto de Discord -->
+    <script>
+        function copyDiscord(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText("háblame a sjose.hzra :)").then(() => {
+                alert("¡Texto copiado al portapapeles!\nháblame a sjose.hzra :)");
+            }).catch(err => {
+                prompt("Copia tu texto de Discord:", "háblame a sjose.hzra :)");
+            });
+        }
+    </script>
 
 </body>
 </html>
