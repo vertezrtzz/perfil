@@ -5,6 +5,7 @@
     --glass-opacity: 0.55;
 }
 
+/* Fondo de la página (fondo.png) */
 body {
     font-family: 'Segoe UI', sans-serif;
     background-image: url('fondo.png');
@@ -19,6 +20,7 @@ body {
     margin: 0;
 }
 
+/* Contenedor principal */
 .container {
     width: 100%;
     max-width: 600px;
@@ -47,8 +49,10 @@ body {
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+/* Información del perfil */
 .info h1 {
     margin: 0;
     font-size: 24px;
@@ -88,7 +92,7 @@ body {
     transition: all 0.3s ease;
     box-sizing: border-box;
     padding: 10px;
-    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .link-box img {

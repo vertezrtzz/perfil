@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Mi Perfil Personal</title>
     <link rel="stylesheet" href="style.css">
+    <style id="custom-css"></style>
     <style>
         /* Panel flotante de personalización */
         #customizer-panel {
@@ -21,7 +22,7 @@
             z-index: 9999;
             color: #fff;
             font-size: 13px;
-            width: 260px;
+            width: 300px;
             display: none;
         }
         #customizer-panel.active {
@@ -31,7 +32,7 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #ff4081;
+            background: var(--accent-color, #ff4081);
             color: white;
             border: none;
             width: 45px;
@@ -68,14 +69,19 @@
             box-sizing: border-box;
             font-size: 12px;
         }
+        .custom-field input[type="color"] {
+            height: 30px;
+            padding: 2px;
+            cursor: pointer;
+        }
         .custom-btn-row {
             display: flex;
-            gap: 5px;
-            margin-top: 10px;
+            gap: 6px;
+            margin-top: 8px;
         }
         .custom-btn {
             flex: 1;
-            background: #ff4081;
+            background: var(--accent-color, #ff4081);
             color: white;
             border: none;
             padding: 6px;
@@ -89,6 +95,14 @@
         }
         .custom-btn:hover {
             opacity: 0.9;
+        }
+        .custom-section {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #333;
+        }
+        .custom-section:last-child {
+            border-bottom: none;
         }
     </style>
 </head>
@@ -127,7 +141,10 @@
     <!-- Botón y Panel de Personalización -->
     <button id="customizer-toggle" onclick="toggleCustomizer()" title="Abrir panel de personalización">⚙️</button>
     <div id="customizer-panel">
-        <h3 style="margin-top:0; font-size:14px; border-bottom:1px solid #444; padding-bottom:5px;">Panel de Edición</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:14px;">Panel de Edición</h3>
+            <button class="custom-btn secondary" onclick="resetConfig()" style="font-size:10px; padding:4px;">Reset</button>
+        </div>
 
         <div class="custom-field">
             <label>Nombre de usuario</label>
@@ -140,7 +157,7 @@
         </div>
 
         <div class="custom-field">
-            <label>Color de Acento (Bordes/Hover)</label>
+            <label>Color de Acento (Bordes/Hover/Botón ⚙️)</label>
             <input type="color" id="input-color" value="#ff4081" oninput="updateAccent(this.value)">
         </div>
 
@@ -154,11 +171,31 @@
             <input type="range" id="input-opacity" min="0.1" max="1" step="0.05" value="0.55" oninput="updateOpacity(this.value)">
         </div>
 
-        <div class="custom-btn-row">
-            <button class="custom-btn" onclick="saveConfig()">Guardar Config</button>
-            <button class="custom-btn secondary" onclick="resetConfig()">Reset</button>
+        <div class="custom-section">
+            <div class="custom-field">
+                <label>URL de Fondo de Pantalla</label>
+                <input type="text" id="input-bg" value="" placeholder="https://..." oninput="updateBg(this.value)">
+            </div>
         </div>
-        <div style="font-size:9px; color:#888; margin-top:8px; text-align:center;">Tus cambios se guardan automáticamente en este navegador.</div>
+
+        <div class="custom-section">
+            <div class="custom-field">
+                <label>URL de Foto de Perfil</label>
+                <input type="text" id="input-pfp" value="" placeholder="https://..." oninput="updatePfp(this.value)">
+            </div>
+        </div>
+
+        <div class="custom-section">
+            <div class="custom-field">
+                <label>CSS Personalizado</label>
+                <textarea id="input-custom-css" rows="4" oninput="applyCustomCSS(this.value)"></textarea>
+            </div>
+        </div>
+
+        <div class="custom-btn-row">
+            <button class="custom-btn" onclick="saveConfig()">Guardar Todo</button>
+        </div>
+        <div style="font-size:9px; color:#888; margin-top:6px; text-align:center;">Todo se guarda automáticamente en tu navegador.</div>
     </div>
 
     <!-- Script de funcionalidad y personalización -->
@@ -194,8 +231,7 @@
         }
 
         function updateBlur(val) {
-            const blurVal = val + 'px';
-            document.documentElement.style.setProperty('--glass-blur', blurVal);
+            document.documentElement.style.setProperty('--glass-blur', val + 'px');
             localStorage.setItem('profile_blur', val);
         }
 
@@ -204,14 +240,42 @@
             localStorage.setItem('profile_opacity', val);
         }
 
+        function updateBg(url) {
+            if(url.trim() === '') {
+                document.body.style.backgroundImage = "url('fondo.png')";
+                localStorage.removeItem('profile_bg');
+            } else {
+                document.body.style.backgroundImage = `url('${url}')`;
+                localStorage.setItem('profile_bg', url);
+            }
+        }
+
+        function updatePfp(url) {
+            if(url.trim() === '') {
+                document.getElementById('profile-img').src = 'pfp.png';
+                localStorage.removeItem('profile_pfp');
+            } else {
+                document.getElementById('profile-img').src = url;
+                localStorage.setItem('profile_pfp', url);
+            }
+        }
+
+        function applyCustomCSS(css) {
+            const styleTag = document.getElementById('custom-css');
+            styleTag.textContent = css;
+            localStorage.setItem('profile_custom_css', css);
+        }
+
         function saveConfig() {
             alert('¡Configuración guardada en tu navegador con éxito!');
             toggleCustomizer();
         }
 
         function resetConfig() {
-            localStorage.clear();
-            location.reload();
+            if(confirm('¿Estás seguro? Se borrará toda tu configuración personalizada.')) {
+                localStorage.clear();
+                location.reload();
+            }
         }
 
         // Cargar configuración guardada al iniciar
@@ -221,6 +285,9 @@
             const savedAccent = localStorage.getItem('profile_accent');
             const savedBlur = localStorage.getItem('profile_blur');
             const savedOpacity = localStorage.getItem('profile_opacity');
+            const savedBg = localStorage.getItem('profile_bg');
+            const savedPfp = localStorage.getItem('profile_pfp');
+            const savedCss = localStorage.getItem('profile_custom_css');
 
             if(savedName) updateName(savedName);
             if(savedBio) updateBio(savedBio);
@@ -235,6 +302,18 @@
             if(savedOpacity) {
                 document.getElementById('input-opacity').value = savedOpacity;
                 updateOpacity(savedOpacity);
+            }
+            if(savedBg) {
+                document.getElementById('input-bg').value = savedBg;
+                updateBg(savedBg);
+            }
+            if(savedPfp) {
+                document.getElementById('input-pfp').value = savedPfp;
+                updatePfp(savedPfp);
+            }
+            if(savedCss) {
+                document.getElementById('input-custom-css').value = savedCss;
+                applyCustomCSS(savedCss);
             }
         });
     </script>
